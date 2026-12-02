@@ -1,0 +1,5 @@
+node_modules/
+git-wrapped-*.html
+demo.html
+*.log
+.DS_Store

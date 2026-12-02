@@ -1,0 +1,19 @@
+{
+  "name": "midnight",
+  "description": "Dark and calm, for late-night committers.",
+  "colors": {
+    "bg": "#0b0d17",
+    "surface": "#151827",
+    "border": "#23273a",
+    "text": "#eef0ff",
+    "muted": "#8b90ad",
+    "accent": "#a78bfa",
+    "accentText": "#0b0d17",
+    "heroBg": "radial-gradient(1200px 600px at 20% 10%, #2a1f5c 0%, #0b0d17 60%)",
+    "heroText": "#ffffff",
+    "heroAccent": "#c4b5fd"
+  },
+  "palette": ["#a78bfa", "#38bdf8", "#34d399", "#fbbf24", "#f472b6", "#64748b", "#334155"],
+  "font": { "family": "ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" },
+  "radius": "18px"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "minimal",
+  "description": "Clean, light and neutral. Works for any team.",
+  "colors": {
+    "bg": "#ffffff",
+    "surface": "#f4f4f5",
+    "border": "#e4e4e7",
+    "text": "#18181b",
+    "muted": "#71717a",
+    "accent": "#4f46e5",
+    "accentText": "#ffffff",
+    "heroBg": "#fafafa",
+    "heroText": "#18181b",
+    "heroAccent": "#4f46e5"
+  },
+  "palette": ["#4f46e5", "#0ea5e9", "#14b8a6", "#f59e0b", "#ec4899", "#a1a1aa", "#d4d4d8"],
+  "font": { "family": "ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" },
+  "radius": "16px"
+}

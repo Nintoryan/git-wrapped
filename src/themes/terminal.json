@@ -1,0 +1,19 @@
+{
+  "name": "terminal",
+  "description": "Green-on-black, monospace. For the hackers.",
+  "colors": {
+    "bg": "#0a0f0a",
+    "surface": "#111a11",
+    "border": "#1f3320",
+    "text": "#c8f7c5",
+    "muted": "#5f8f5c",
+    "accent": "#39ff14",
+    "accentText": "#0a0f0a",
+    "heroBg": "#050805",
+    "heroText": "#c8f7c5",
+    "heroAccent": "#39ff14"
+  },
+  "palette": ["#39ff14", "#00e5ff", "#ffd60a", "#ff4d6d", "#b388ff", "#4a6b48", "#2b3d2a"],
+  "font": { "family": "ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" },
+  "radius": "4px"
+}

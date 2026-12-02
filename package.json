@@ -1,0 +1,24 @@
+{
+  "name": "git-wrapped",
+  "version": "0.1.0",
+  "description": "Turn your git history into a beautiful year-in-review slideshow. Local, private, zero dependencies.",
+  "type": "module",
+  "bin": {
+    "git-wrapped": "bin/git-wrapped.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/git-wrapped.js . --out demo.html"
+  },
+  "engines": {
+    "node": ">=18.3"
+  },
+  "keywords": ["git", "year-in-review", "wrapped", "statistics", "cli", "report", "slides", "contributors"],
+  "license": "MIT"
+}

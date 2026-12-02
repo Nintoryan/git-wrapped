@@ -2,6 +2,15 @@
   "name": "git-wrapped",
   "version": "0.1.0",
   "description": "Turn your git history into a beautiful year-in-review slideshow. Local, private, zero dependencies.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nintoryan/git-wrapped.git"
+  },
+  "homepage": "https://github.com/Nintoryan/git-wrapped#readme",
+  "bugs": {
+    "url": "https://github.com/Nintoryan/git-wrapped/issues"
+  },
+  "author": "Nintoryan",
   "type": "module",
   "bin": {
     "git-wrapped": "bin/git-wrapped.js"
@@ -19,6 +28,15 @@
   "engines": {
     "node": ">=18.3"
   },
-  "keywords": ["git", "year-in-review", "wrapped", "statistics", "cli", "report", "slides", "contributors"],
+  "keywords": [
+    "git",
+    "year-in-review",
+    "wrapped",
+    "statistics",
+    "cli",
+    "report",
+    "slides",
+    "contributors"
+  ],
   "license": "MIT"
 }

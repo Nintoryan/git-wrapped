@@ -33,16 +33,24 @@ Requires Node.js 18.3+ and git.
 
 ### Without Node.js
 
-There is also a native build: a single ~4 MB binary that needs nothing but git.
+There is also a native build: a single ~4 MB binary that needs nothing but git. Run this inside a repository
+to install it and get the report straight away:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Nintoryan/git-wrapped/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Nintoryan/git-wrapped/main/install.sh | sh -s -- --open
 ```
 
-The script picks the right build for macOS or Linux (Intel or ARM), checks its SHA-256 and puts it in
-`~/.local/bin`. If that folder isn't on your `PATH` yet, it adds one line to your shell profile (`~/.zshrc`,
-`~/.bash_profile`/`~/.bashrc` or fish's `config.fish`); open a new terminal afterwards. Set
-`GIT_WRAPPED_NO_MODIFY_PATH=1` to skip that, or `GIT_WRAPPED_DIR` to install somewhere else. On Windows, download `git-wrapped-windows-amd64.zip` from the
+Anything after `--` goes to git-wrapped. Leave out `-s -- --open` to only install. Afterwards `git wrapped` works
+in any repository.
+
+The script picks the build for macOS or Linux (Intel or ARM) and checks its SHA-256. It installs next to an
+existing copy if there is one, otherwise into the first writable folder already on your `PATH` (`~/.local/bin`,
+`/opt/homebrew/bin`, `/usr/local/bin`, `~/bin`), so the command works at once. If there's no such folder, it uses
+`~/.local/bin` and adds one line to your shell profile (`~/.zshrc`, `~/.bash_profile`/`~/.bashrc` or fish's
+`config.fish`). Set `GIT_WRAPPED_DIR` to choose the folder, or `GIT_WRAPPED_NO_MODIFY_PATH=1` to leave your profile
+alone.
+
+On Windows, download `git-wrapped-windows-amd64.zip` from the
 [latest release](https://github.com/Nintoryan/git-wrapped/releases/latest). With Go installed you can also run
 `go install github.com/Nintoryan/git-wrapped/cmd/git-wrapped@latest`.
 

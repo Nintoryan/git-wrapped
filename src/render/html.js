@@ -25,7 +25,13 @@ function makeFormat(locale) {
   return {
     n: (x) => nf.format(x),
     big: (x) => (x >= 100000 ? cf.format(x) : nf.format(x)),
-    pct: (x) => pf.format(x),
+    // A real but tiny share shows as "<1%" rather than "0%" (and a near-whole one as ">99%").
+    pct: (x) => {
+      const s = pf.format(x);
+      if (x > 0 && s === pf.format(0)) return `<${pf.format(0.01)}`;
+      if (x < 1 && s === pf.format(1)) return `>${pf.format(0.99)}`;
+      return s;
+    },
     date: (iso) => df.format(new Date(`${iso}T12:00:00Z`)),
     month: (m) => mShort.format(new Date(Date.UTC(2024, m, 15))).replace('.', ''),
     monthLong: (m) => mLong.format(new Date(Date.UTC(2024, m, 15))),

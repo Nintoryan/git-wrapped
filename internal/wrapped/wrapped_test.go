@@ -179,10 +179,11 @@ func TestFormatMatchesIntl(t *testing.T) {
 	}
 	check(ru.big(123456), "123,5 тыс.")
 	check(ru.big(15500000), "15,5 млн")
-	for in, want := range map[float64]string{0: "0%", 0.004: "0%", 0.005: "1%", 0.0149: "1%", 0.015: "2%", 0.125: "13%", 0.285: "29%", 0.145: "15%", 1: "100%"} {
+	for in, want := range map[float64]string{0: "0%", 0.004: "<1%", 0.0001: "<1%", 0.996: ">99%", 0.994: "99%", 0.005: "1%", 0.0149: "1%", 0.015: "2%", 0.125: "13%", 0.285: "29%", 0.145: "15%", 1: "100%"} {
 		check(en.pct(in), want)
 	}
 	check(ru.pct(0.5), "50 %")
+	check(ru.pct(0.001), "<1 %")
 	check(en.date("2025-03-04"), "March 4")
 	check(ru.date("2025-03-04"), "4 марта")
 	check(toFixed(0.03125, 4), "0.0313")

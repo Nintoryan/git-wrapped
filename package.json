@@ -1,6 +1,6 @@
 {
   "name": "@nintoryan/git-wrapped",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Turn your git history into a beautiful year-in-review slideshow. Local, private, zero dependencies.",
   "repository": {
     "type": "git",

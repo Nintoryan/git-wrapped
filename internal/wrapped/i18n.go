@@ -346,8 +346,20 @@ func (f *formatter) big(x int) string {
 	}
 }
 
-// pct formats a share like Intl percent with no decimals.
+// pct formats a share like Intl percent with no decimals. A real but tiny share
+// shows as "<1%" rather than "0%", and a near-whole one as ">99%".
 func (f *formatter) pct(x float64) string {
+	s := f.pctRaw(x)
+	if x > 0 && s == f.pctRaw(0) {
+		return "<" + f.pctRaw(0.01)
+	}
+	if x < 1 && s == f.pctRaw(1) {
+		return ">" + f.pctRaw(0.99)
+	}
+	return s
+}
+
+func (f *formatter) pctRaw(x float64) string {
 	r := decimalOf(x)
 	r.Mul(r, big.NewRat(100, 1))
 	ip, _ := roundHalfUp(r, 0)

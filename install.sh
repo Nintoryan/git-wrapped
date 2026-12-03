@@ -4,7 +4,9 @@
 #   curl -fsSL https://raw.githubusercontent.com/Nintoryan/git-wrapped/main/install.sh | sh
 #
 # Set GIT_WRAPPED_DIR to choose where it goes (default: ~/.local/bin) and
-# GIT_WRAPPED_VERSION to pin a release tag such as v0.2.0.
+# GIT_WRAPPED_VERSION to pin a release tag such as v0.2.0. If that folder is not
+# on your PATH, one line is added to your shell profile (zsh, bash or fish);
+# set GIT_WRAPPED_NO_MODIFY_PATH=1 to skip that.
 set -eu
 
 repo="Nintoryan/git-wrapped"
@@ -53,7 +55,35 @@ chmod +x "$dir/git-wrapped"
 echo "✓ installed $("$dir/git-wrapped" --version) to $dir/git-wrapped"
 
 case ":$PATH:" in
-  *":$dir:"*) echo "  run it in any repository:  git wrapped --open" ;;
-  *) echo "  $dir is not on your PATH. Add this to your shell profile:"
-     echo "    export PATH=\"$dir:\$PATH\"" ;;
+  *":$dir:"*)
+    echo "  run it in any repository:  git wrapped --open"
+    exit 0 ;;
 esac
+
+# Not on PATH yet: add one line to the profile of the user's login shell.
+shown_dir="$dir"
+case "$dir" in "$HOME"/*) shown_dir="\$HOME${dir#"$HOME"}" ;; esac
+shell_name="$(basename "${SHELL:-sh}")"
+case "$shell_name" in
+  zsh) profile="${ZDOTDIR:-$HOME}/.zshrc"; line="export PATH=\"$shown_dir:\$PATH\"" ;;
+  bash)
+    if [ "$os" = darwin ]; then profile="$HOME/.bash_profile"; else profile="$HOME/.bashrc"; fi
+    line="export PATH=\"$shown_dir:\$PATH\"" ;;
+  fish) profile="${XDG_CONFIG_HOME:-$HOME/.config}/fish/config.fish"; line="fish_add_path \"$dir\"" ;;
+  *) profile="" ;;
+esac
+
+if [ -n "${GIT_WRAPPED_NO_MODIFY_PATH:-}" ] || [ -z "$profile" ]; then
+  echo "  $dir is not on your PATH. Add it in your shell profile:"
+  echo "    export PATH=\"$shown_dir:\$PATH\""
+  exit 0
+fi
+
+if [ -f "$profile" ] && grep -qF "$line" "$profile"; then
+  echo "  $profile already adds $dir to PATH"
+else
+  mkdir -p "$(dirname "$profile")"
+  printf '\n# added by the git-wrapped installer\n%s\n' "$line" >> "$profile"
+  echo "✓ added $dir to PATH in $profile"
+fi
+echo "  open a new terminal (or run: exec $shell_name), then in any repository:  git wrapped --open"

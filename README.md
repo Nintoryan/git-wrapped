@@ -40,7 +40,9 @@ curl -fsSL https://raw.githubusercontent.com/Nintoryan/git-wrapped/main/install.
 ```
 
 The script picks the right build for macOS or Linux (Intel or ARM), checks its SHA-256 and puts it in
-`~/.local/bin`. On Windows, download `git-wrapped-windows-amd64.zip` from the
+`~/.local/bin`. If that folder isn't on your `PATH` yet, it adds one line to your shell profile (`~/.zshrc`,
+`~/.bash_profile`/`~/.bashrc` or fish's `config.fish`); open a new terminal afterwards. Set
+`GIT_WRAPPED_NO_MODIFY_PATH=1` to skip that, or `GIT_WRAPPED_DIR` to install somewhere else. On Windows, download `git-wrapped-windows-amd64.zip` from the
 [latest release](https://github.com/Nintoryan/git-wrapped/releases/latest). With Go installed you can also run
 `go install github.com/Nintoryan/git-wrapped/cmd/git-wrapped@latest`.
 

@@ -132,7 +132,7 @@ func numbersSlide(d *Data, t *Strings, _ *renderCtx) string {
 		}
 		b.WriteString(`
       <div class="tile` + cls + `">
-        <div class="tile-value">` + sign + esc(f.big(x.v)) + `</div>
+        ` + tileValue(sign+f.big(x.v)) + `
         <div class="tile-label">` + esc(x.label) + `</div>
       </div>`)
 	}
@@ -222,7 +222,7 @@ func momentumSlide(d *Data, t *Strings, _ *renderCtx) string {
 	}
 	cards := `
     <div class="tile big">
-      <div class="tile-value">` + esc(f.n(d.Streak.Days)) + `</div>
+      ` + tileValue(f.n(d.Streak.Days)) + `
       <div class="tile-label">` + esc(t.streakDays(d.Streak.Days)) + `</div>
       <div class="tile-sub">` + esc(t.streakRange(f.date(deref(d.Streak.Start)), f.date(deref(d.Streak.End)))) + `</div>
     </div>`
@@ -423,7 +423,7 @@ func branchesSlide(d *Data, t *Strings, _ *renderCtx) string {
 	}
 	var s strings.Builder
 	for _, x := range tiles {
-		s.WriteString(`<div class="tile accent"><div class="tile-value">` + esc(t.fmt.big(x.v)) + `</div><div class="tile-label">` + esc(x.l) + `</div></div>`)
+		s.WriteString(`<div class="tile accent">` + tileValue(t.fmt.big(x.v)) + `<div class="tile-label">` + esc(x.l) + `</div></div>`)
 	}
 	return slide("", `<h2>`+esc(t.branchesTitle)+`</h2><div class="content"><div class="tiles">`+s.String()+`</div></div>`, t.branchesTitle)
 }
@@ -569,4 +569,9 @@ func RenderHTML(d *Data, o RenderOptions) string {
 </body>
 </html>
 `
+}
+
+// tileValue is a number tile's value, sized by its length so it stays on one line.
+func tileValue(text string) string {
+	return `<div class="tile-value" style="--chars:` + strconv.Itoa(utf8.RuneCountInString(text)) + `">` + esc(text) + `</div>`
 }

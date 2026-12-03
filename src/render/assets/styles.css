@@ -45,9 +45,9 @@ h2{font-size:clamp(1.5rem,3.2vw + .6rem,3rem);line-height:1.15;text-align:center
 .tile.accent{background:var(--accent);color:var(--accent-text);border-color:transparent;text-align:center;align-items:center}
 .tile-value{font-size:clamp(1.9rem,3.6vw + .5rem,3.4rem);font-weight:750;line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
 .tile.big .tile-value{font-size:clamp(2.2rem,4.5vw + .5rem,4rem)}
-/* numbers never break mid-way: they shrink to fit the tile instead (up to "+99,999" before compact notation) */
-.tile-value:not(.text){white-space:nowrap;overflow-wrap:normal;font-size:min(clamp(1.9rem,3.6vw + .5rem,3.4rem),21cqi)}
-.tile.big .tile-value:not(.text){font-size:min(clamp(2.2rem,4.5vw + .5rem,4rem),21cqi)}
+/* numbers never break mid-way: --chars (set per value) shrinks long ones to fit the tile, with room to spare */
+.tile-value:not(.text){white-space:nowrap;overflow-wrap:normal;font-size:min(clamp(1.9rem,3.6vw + .5rem,3.4rem),calc(100cqi / (var(--chars,7) * .72)))}
+.tile.big .tile-value:not(.text){font-size:min(clamp(2.2rem,4.5vw + .5rem,4rem),calc(100cqi / (var(--chars,7) * .72)))}
 .tile .tile-value.text{font-size:clamp(1.6rem,2.8vw + .5rem,2.8rem);overflow-wrap:normal}
 .tile.plus .tile-value{color:#16a34a}
 .tile.minus .tile-value{color:#dc2626}

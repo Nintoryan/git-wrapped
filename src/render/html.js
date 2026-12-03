@@ -41,6 +41,11 @@ function makeFormat(locale) {
   };
 }
 
+// A number tile's value, sized by its length so it stays on one line inside the tile.
+function tileValue(text) {
+  return `<div class="tile-value" style="--chars:${[...text].length}">${esc(text)}</div>`;
+}
+
 function slide(cls, inner, label) {
   return `<section class="slide ${cls}" aria-label="${esc(label)}">${inner}</section>`;
 }
@@ -74,7 +79,7 @@ function numbers(d, t, f) {
   if (T.newcomers) tiles.push([T.newcomers, call(t.statNewcomers, T.newcomers)]);
   const html = tiles.map(([v, label, kind]) => `
       <div class="tile${kind ? ` ${kind}` : ''}">
-        <div class="tile-value">${kind === 'plus' ? '+' : kind === 'minus' ? '−' : ''}${esc(f.big(v))}</div>
+        ${tileValue((kind === 'plus' ? '+' : kind === 'minus' ? '−' : '') + f.big(v))}
         <div class="tile-label">${esc(label)}</div>
       </div>`).join('');
   return slide('', `<h2>${esc(t.numbersTitle)}</h2><div class="content"><div class="tiles">${html}</div></div>`, t.numbersTitle);
@@ -115,7 +120,7 @@ function momentum(d, t, f) {
   if (!d.streak.days) return '';
   const cards = [`
     <div class="tile big">
-      <div class="tile-value">${esc(f.n(d.streak.days))}</div>
+      ${tileValue(f.n(d.streak.days))}
       <div class="tile-label">${esc(call(t.streakDays, d.streak.days))}</div>
       <div class="tile-sub">${esc(t.streakRange(f.date(d.streak.start), f.date(d.streak.end)))}</div>
     </div>`];
@@ -208,7 +213,7 @@ function branchesSlide(d, t, f) {
   }
   if (d.totals.merges) tiles.push([d.totals.merges, call(t.statMerges, d.totals.merges)]);
   if (b.tags) tiles.push([b.tags, call(t.tags, b.tags)]);
-  return slide('', `<h2>${esc(t.branchesTitle)}</h2><div class="content"><div class="tiles">${tiles.map(([v, l]) => `<div class="tile accent"><div class="tile-value">${esc(f.big(v))}</div><div class="tile-label">${esc(l)}</div></div>`).join('')}</div></div>`, t.branchesTitle);
+  return slide('', `<h2>${esc(t.branchesTitle)}</h2><div class="content"><div class="tiles">${tiles.map(([v, l]) => `<div class="tile accent">${tileValue(f.big(v))}<div class="tile-label">${esc(l)}</div></div>`).join('')}</div></div>`, t.branchesTitle);
 }
 
 function reposSlide(d, t, f) {

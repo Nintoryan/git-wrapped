@@ -39,7 +39,8 @@ test('end to end: produces a self-contained, escaped HTML file', async () => {
   assert.match(html, /<title>my-project/);
   assert.ok(!html.includes('<script>alert(1)</script>'), 'commit messages must be escaped');
   assert.ok(!html.includes('New <Kid>'), 'names must be escaped');
-  assert.ok(!/(src|href)="https?:/.test(html), 'no external resources');
+  assert.ok(!/src="https?:|<link[^>]+href="https?:|url\(["']?https?:/.test(html), 'no external resources');
+  assert.match(html, /<a href="https:\/\/github\.com\/Nintoryan\/git-wrapped"/, 'links back to the project');
   assert.ok(!html.includes('kid@x.com'), 'no emails');
   const data = JSON.parse(readFileSync(json, 'utf8'));
   assert.equal(data.totals.commits, 3);

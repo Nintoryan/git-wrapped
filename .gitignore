@@ -3,3 +3,8 @@ git-wrapped-*.html
 demo.html
 *.log
 .DS_Store
+/gw
+/gw-native*
+/git-wrapped
+/dist/
+/build/

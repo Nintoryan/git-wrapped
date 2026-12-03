@@ -17,18 +17,34 @@ the words you keep writing in commit messages, the files that never rest.
 ## Quick start
 
 ```sh
-npx git-wrapped                       # the repo you're in, this year
-npx git-wrapped --open                # …and open it in the browser
+npx @nintoryan/git-wrapped            # the repo you're in, this year
+npx @nintoryan/git-wrapped --open     # …and open it in the browser
 ```
 
-You can also install it globally. Because the binary is called `git-wrapped`, git picks it up as a subcommand:
+You can also install it globally. Because the binary is called `git-wrapped`, git picks it up as a subcommand,
+and the examples below use that short name:
 
 ```sh
-npm i -g git-wrapped
+npm i -g @nintoryan/git-wrapped
 git wrapped --year 2025 --theme midnight
 ```
 
 Requires Node.js 18.3+ and git.
+
+### Without Node.js
+
+There is also a native build: a single ~4 MB binary that needs nothing but git.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Nintoryan/git-wrapped/main/install.sh | sh
+```
+
+The script picks the right build for macOS or Linux (Intel or ARM), checks its SHA-256 and puts it in
+`~/.local/bin`. On Windows, download `git-wrapped-windows-amd64.zip` from the
+[latest release](https://github.com/Nintoryan/git-wrapped/releases/latest). With Go installed you can also run
+`go install github.com/Nintoryan/git-wrapped/cmd/git-wrapped@latest`.
+
+Both builds take the same options and produce the same report.
 
 ## Examples
 
@@ -169,7 +185,9 @@ theme file. See [`examples/brand-theme.json`](examples/brand-theme.json) for eve
 
 ## Adding a language
 
-Copy the `en` block in [`src/i18n.js`](src/i18n.js), translate it, and register it in `LANGS`. Pull requests are welcome.
+Copy the `en` block in [`src/i18n.js`](src/i18n.js), translate it, and register it in `LANGS`. Do the same in
+[`internal/wrapped/i18n.go`](internal/wrapped/i18n.go) for the native build, including the month and weekday names.
+Pull requests are welcome.
 
 ## Development
 
@@ -177,6 +195,20 @@ Copy the `en` block in [`src/i18n.js`](src/i18n.js), translate it, and register 
 npm test                      # node:test, no dependencies
 node bin/git-wrapped.js . --open
 ```
+
+The native build lives in [`internal/wrapped`](internal/wrapped) and mirrors `src/` file by file. The slide CSS,
+the in-page script and the themes are shared (`src/render/assets`, `src/themes`), so only the logic is written
+twice. Any change to the logic goes into both, and CI checks that they still produce byte-identical output:
+
+```sh
+go test ./...
+go build -o gw ./cmd/git-wrapped
+scripts/fixture-repo.sh /tmp/fixture && scripts/parity.sh ./gw 2025 /tmp/fixture
+```
+
+To release, bump the version in `package.json`, publish to npm, then push a matching tag (`git tag v0.2.0 &&
+git push --tags`). The release workflow builds the binaries for every platform and attaches them to a GitHub
+release.
 
 ## License
 

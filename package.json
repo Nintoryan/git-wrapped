@@ -1,5 +1,5 @@
 {
-  "name": "git-wrapped",
+  "name": "@nintoryan/git-wrapped",
   "version": "0.1.0",
   "description": "Turn your git history into a beautiful year-in-review slideshow. Local, private, zero dependencies.",
   "repository": {
@@ -38,5 +38,8 @@
     "slides",
     "contributors"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
 }

@@ -4,6 +4,9 @@ import { getStrings } from '../i18n.js';
 import { STYLES } from './styles.js';
 import { CLIENT_JS } from './client.js';
 
+// Linked from the last slide. A plain link: nothing is loaded from it.
+export const REPO_URL = 'https://github.com/Nintoryan/git-wrapped';
+
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
 const call = (v, ...a) => (typeof v === 'function' ? v(...a) : v);
@@ -226,7 +229,7 @@ function outro(d, t, f, ctx) {
       <div class="confetti" aria-hidden="true">🎉</div>
       <h1 class="hero-title">${esc(t.outroTitle(d.year))}</h1>
       <p class="hero-line">${esc(text)}</p>
-      <p class="made">${esc(t.generated)}</p>
+      <p class="made"><a href="${REPO_URL}" target="_blank" rel="noopener">${esc(t.generated)}</a></p>
     </div>`, t.outroTitle(d.year));
 }
 
